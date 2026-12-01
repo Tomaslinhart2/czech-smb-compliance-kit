@@ -1,0 +1,39 @@
+
+---
+
+### 2. `schemas/hospitality-checklist.schema.json` (ukázkové datové schéma)
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tomaslinhart/czech-smb-compliance-kit/schemas/hospitality-checklist.schema.json",
+  "title": "Czech Small Hospitality Operational & Safety Checklist",
+  "description": "Structured checklist schema for daily shift operations, hygiene logs, and fire/workplace safety readiness in Czechia.",
+  "type": "object",
+  "required": ["businessName", "ico", "shiftType", "checks"],
+  "properties": {
+    "businessName": {
+      "type": "string",
+      "minLength": 2
+    },
+    "ico": {
+      "type": "string",
+      "pattern": "^[0-9]{8}$",
+      "description": "8-digit Czech Business Identification Number (IČO)"
+    },
+    "shiftType": {
+      "type": "string",
+      "enum": ["morning", "afternoon", "night", "closing"]
+    },
+    "checks": {
+      "type": "object",
+      "required": ["escapeRoutesClear", "coolingLogsRecorded", "firstAidKitChecked"],
+      "properties": {
+        "escapeRoutesClear": { "type": "boolean" },
+        "coolingLogsRecorded": { "type": "boolean" },
+        "firstAidKitChecked": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
